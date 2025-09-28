@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Frontend Mentor | Mortgage repayment calculator</title>
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="mortgageCalculator">
+        <header>
+          <h1>Mortgage Calculator</h1>
+          <a id="clearAll" href="">Clear All</a>
+        </header>
+        <form action="">
+          <div class="MortgageAmount">
+            <label for="">Mortgage Amount</label>
+            <div class="input-wrapper">
+              <span class="inputTag">£</span>
+
+              <input min="0" type="number" />
+            </div>
+            <span class="errorMsg">This field is required</span>
+          </div>
+          <div class="MortgageTermAndInterestRate">
+            <div class="MortgageTerm">
+              <label for=""> Mortgage Term </label>
+              <div class="input-wrapper">
+                <input min="1" type="number" />
+                <span class="inputTag">years</span>
+              </div>
+              <span class="errorMsg">This field is required</span>
+            </div>
+            <div class="InterestRate">
+              <label for="">Interest Rate</label>
+              <div class="input-wrapper">
+                <input min="0" step="0.01" max="100" type="number" />
+                <span class="inputTag">%</span>
+              </div>
+              <span class="errorMsg">This field is required</span>
+            </div>
+          </div>
+          <div class="btnsContainer">
+            <label for="">Mortgage Type</label>
+            <div class="Repayment btnsBox">
+              <input name="mortgageType" data-type="Repayment" type="radio" />
+              <label for="">Repayment</label>
+            </div>
+            <div class="interestOnly btnsBox">
+              <input
+                name="mortgageType"
+                data-type="InterestOnly"
+                type="radio"
+              />
+              <label for="">Interest Only</label>
+            </div>
+            <span id="radioBtnErrorMsg" class="errorMsg"
+              >This field is required</span
+            >
+          </div>
+          <button type="submit" class="CalculateRepaymentsBtn">
+            <img src="./assets/images/icon-calculator.svg" alt="" />
+            <label for="">Calculate Repayments</label>
+          </button>
+        </form>
+      </div>
+      <div class="results">
+        <img src="./assets/images/illustration-empty.svg" alt="" />
+        <h1>Results shown here</h1>
+        <p>
+          Complete the form and click “calculate repayments” to see what your
+          monthly repayments would be.
+        </p>
+      </div>
+      <!-- <div class="results active">
+        <div class="main-text">
+          <h1>Your results</h1>
+          <p>
+            Your results are shown below based on the information you provided.
+            To adjust the results, edit the form and click “calculate
+            repayments” again.
+          </p>
+        </div>
+
+        <div class="resultsContainer">
+          <div class="resultCard">
+            <p>Your Monthly Repayments</p>
+            <div class="monthlyRepayments">$1797.74</div>
+            <div class="line"></div>
+            <p>Total you'll repay over the term</p>
+            <div class="totalRepayOverTheTerm">$539,322,94</div>
+          </div>
+        </div>
+      </div> -->
+    </div>
+    <!-- Mortgage Amount Mortgage Term Interest Rate Mortgage Type Repayment Interest
+    Only Calculate Repayments
+ Your monthly repayments 
+    Empty results start 
+
+     Empty results end
+
+    Completed results start 
+
+     -->
+
+    <!-- Completed results end -->
+
+    <script src="./script.js"></script>
+  </body>
+</html>

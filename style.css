@@ -1,0 +1,292 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: hsl(203, 41%, 72%);
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0 300px;
+  background-color: hsl(0, 0%, 100%);
+
+  border-radius: 30px;
+}
+
+.mortgageCalculator {
+  background-color: hsl(0, 0%, 100%);
+  padding: 20px;
+  border-top-left-radius: 30px;
+  border-bottom-left-radius: 30px;
+  min-width: 500px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+header h1 {
+  font-size: 18px;
+  color: hsl(202, 55%, 16%);
+  font-weight: 700;
+}
+header a {
+  font-size: 12px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.MortgageTerm label,
+.InterestRate label,
+.btnsContainer label,
+.MortgageAmount label {
+  margin: 20px 0;
+  color: hsl(200, 24%, 40%);
+}
+
+/* container */
+.input-wrapper {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid hsl(200, 15%, 85%);
+  border-radius: 10px;
+  overflow: hidden; /* يخلي الزوايا تتصرف كويس مع العناصر الداخلى */
+  background: #fff;
+  /* لو محتاج margin */
+  margin: 10px 0;
+  box-sizing: border-box;
+}
+
+/* العلامة (span) تبقى جزء من البوكس */
+.input-wrapper .inputTag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px; /* المساحة الأفقية داخل الـ tag */
+  background-color: hsl(202, 86%, 94%);
+  color: hsl(200, 24%, 40%);
+  font-weight: 700;
+  border-right: 1px solid hsl(200, 15%, 85%); /* فاصل بين الـ tag و الـ input */
+}
+
+/* الـ input نفسه بلا حدود داخل الwrapper */
+.input-wrapper input {
+  border: none; /* نخفي حد الادخال عشان حد الwrapper يظهر */
+  outline: none;
+  padding: 12px 16px; /* المساحة داخل الحقل */
+  font-size: 1rem;
+  flex: 1; /* يحتل المساحة المتبقية */
+  min-width: 0; /* ضروري عشان يمنع overflow داخل flex */
+  background: transparent;
+  box-sizing: border-box;
+}
+
+/* تأثير عند التركيز */
+.input-wrapper input:focus {
+  /* لو حابب تغيّر لون البورد عند الفوكس */
+  box-shadow: 0 0 0 3px rgba(24, 160, 133, 0.06);
+}
+
+.MortgageAmount {
+  width: 100%;
+  margin-bottom: 20px;
+}
+.MortgageAmount .inputTag {
+  left: 0;
+}
+
+.MortgageTermAndInterestRate {
+  display: flex;
+  justify-content: space-between;
+}
+.MortgageTerm,
+.InterestRate {
+  width: 45%;
+}
+.InterestRate {
+}
+
+.InterestRate .inputTag,
+.MortgageTerm .inputTag {
+  right: 0;
+}
+
+.btnsContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.btnsBox {
+  border: 1px solid;
+  width: 100%;
+  height: auto;
+  padding: 0 20px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  transition: 500ms;
+}
+
+.btnsBox label {
+  color: hsl(202, 55%, 16%);
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.Repayment {
+  margin-bottom: 10px;
+}
+.interestOnly {
+  margin-bottom: 10px;
+}
+
+input[type="radio"] {
+  margin-right: 17px;
+  width: 13px; /* optional, makes hitbox bigger */
+  height: 13px; /* optional */
+  transform: scale(1.5); /* 1.5x bigger circle */
+  cursor: pointer;
+}
+
+.btnsBox:has(input[type="radio"]:checked) {
+  border: 3px solid;
+  background-color: hsl(61deg 70% 52% / 22%);
+  border-color: hsl(61, 70%, 52%);
+}
+.btnsBox:hover {
+  border-color: hsl(61, 70%, 52%);
+}
+
+input[type="radio"] {
+  accent-color: hsl(61, 70%, 52%); /* اللون الأصفر اللي بتستخدمه */
+}
+
+.CalculateRepaymentsBtn {
+  border-radius: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 50px;
+  background-color: hsl(61, 70%, 52%);
+  color: hsl(202, 55%, 16%);
+  margin-top: 20px;
+  width: fit-content;
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  transition: 500ms;
+}
+.CalculateRepaymentsBtn:hover {
+  background-color: hsla(61, 70%, 52%, 0.614);
+}
+
+.CalculateRepaymentsBtn img {
+  margin-right: 10px;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: hsl(202, 55%, 16%);
+  padding: 80px 20px;
+  text-align: center;
+  border-top-right-radius: 30px;
+  border-bottom-left-radius: 80px;
+  border-bottom-right-radius: 30px;
+  min-width: 500px;
+}
+
+.results img {
+  width: 200px;
+  height: auto;
+}
+.results h1 {
+  color: white;
+  margin: 20px 0;
+}
+.results p {
+  color: hsl(203, 41%, 72%);
+}
+
+.results.active {
+  padding: 30px;
+  text-align: start;
+}
+.results.active .main-text {
+  margin-bottom: 40px;
+}
+.results.active .main-text h1 {
+  font-size: 22px;
+}
+.results.active .main-text p {
+}
+.results.active .resultsContainer {
+  padding: 10px 30px;
+  background-color: hsl(201, 78%, 13%);
+  border-top: 3px solid hsl(61, 70%, 52%);
+  border-top-left-radius: 7px;
+  border-top-right-radius: 7px;
+  width: 100%;
+}
+.results.active .resultCard {
+}
+.results.active .resultCard p {
+  font-size: 13px;
+  margin: 10px 0;
+}
+.results.active .resultCard .monthlyRepayments {
+  color: hsl(61, 70%, 52%);
+  font-size: 60px;
+}
+.results.active .resultCard .line {
+  width: 100%;
+  height: 1px;
+  margin: 20px 0;
+  background-color: hsl(200deg 24% 40% / 43%);
+}
+.results.active .resultCard .totalRepayOverTheTerm {
+  color: white;
+  font-size: 25px;
+}
+
+.errorMsg {
+  display: none;
+  color: red;
+}
+
+@media (max-width: 1000px) {
+  .mortgageCalculator,
+  .results {
+    min-width: 400px;
+  }
+}
+@media (max-width: 800px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+  }
+  .mortgageCalculator,
+  .results,
+  .container {
+    border-radius: 0;
+  }
+}
